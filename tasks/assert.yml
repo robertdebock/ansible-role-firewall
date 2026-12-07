@@ -53,6 +53,18 @@
     - firewall_services is defined
     - item.name is number
 
+- name: assert | Test item with range in firewall_services
+  ansible.builtin.assert:
+    that:
+      - item.range is boolean
+    quiet: true
+  loop: "{{ firewall_services }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when:
+    - firewall_services is defined
+    - item.range is defined
+
 - name: assert | Test item with state in firewall_services
   ansible.builtin.assert:
     that:

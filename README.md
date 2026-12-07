@@ -21,6 +21,8 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
     - name: robertdebock.firewall
       firewall_services:
         - name: 1337
+        - name: 8000-8010
+          range: true
 ```
 
 The machine needs to be prepared. In CI this is done using [`molecule/default/prepare.yml`](https://github.com/robertdebock/ansible-role-firewall/blob/master/molecule/default/prepare.yml):
@@ -66,6 +68,10 @@ firewall_services:
 #     protocol: tcp
 #   - name: 1337
 #     state: absent
+#   # A port range is a string, tell the role it is a port (range) and not a service. (firewalld only)
+#   - name: 8000-8010
+#     range: true
+#     protocol: tcp
 ```
 
 ## [Requirements](#requirements)

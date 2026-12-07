@@ -21,3 +21,7 @@ firewall_services:
 #     protocol: tcp
 #   - name: 1337
 #     state: absent
+#   # A port range is a string, tell the role it is a port (range) and not a service. (firewalld only)
+#   - name: 8000-8010
+#     range: true
+#     protocol: tcp

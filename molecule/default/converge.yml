@@ -8,3 +8,5 @@
     - name: robertdebock.firewall
       firewall_services:
         - name: 1337
+        - name: 8000-8010
+          range: true
